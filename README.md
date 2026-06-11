@@ -1,37 +1,46 @@
-# Noya Skill
+# Noya Skill for Claude
 
-A Claude Code skill for building [Noya](https://www.npmjs.com/package/@noya-app/react-sdk) apps — React apps with built-in multiplayer state sync, file storage, auth, sharing, version control, and a rich component kit, all from a single npm package.
+A Claude skill for building [Noya](https://noya.io) apps — a React platform with built-in multiplayer sync, file storage, auth, and a rich component kit.
 
-## What this skill does
+## What it does
 
-When active, Claude Code can:
+Gives Claude deep knowledge of the Noya SDK so it can:
 
-- **Scaffold a new Noya app** with `npx @noya-app/cli init`, or add `@noya-app/react-sdk` to an existing React project
-- **Design a schema** from a plain-language app description (e.g. "finance tracker", "kanban board", "recipe manager") using Typebox
-- **Wire up state management**: `initializeNoya`, `useNoyaState`, `useNoyaUndoManager`, `useNoyaMenu`
-- **Build the UI** entirely from Noya's component kit (`Workspace`, `List`, `Section`, `Dialog`, `Popover`, etc.) using the default three-panel layout
-- **Implement drag-and-drop** reordering, including cross-list (kanban-style) drag
-- **Wire up assets, publishing, multiplayer presence**, and the optional infinite canvas
-- **Deploy** with `noya deploy`
-
-Every generated app pairs the SDK data layer with a polished, vibe-coded Tailwind frontend — never a bare CRUD scaffold.
+- Scaffold complete, production-ready Noya apps from a description
+- Wire up state management, multiplayer sync, undo/redo, and the toolbar
+- Use the correct Noya components (never raw HTML, never hallucinated APIs)
+- Build polished, vibe-coded UIs with Tailwind alongside the Noya data layer
+- Handle advanced patterns: drag & drop, infinite canvas, nested inspectors, assets, presence
 
 ## Installation
 
-Copy this directory into your Claude Code skills folder:
-
 ```bash
-cp -r noya ~/.claude/skills/noya
+npx skills add huilenc/noya-skill
 ```
 
-(On Windows: copy the `noya` folder into `%USERPROFILE%\.claude\skills\`.)
+### Manual installation
 
-## When it triggers
+Clone this repo directly into your skills folder, naming it `noya`:
 
-Claude Code uses this skill automatically when a request mentions "Noya", "Noya app", "Noya SDK", or describes building a collaborative/multiplayer React app with file storage, real-time sync, or an infinite canvas.
+**macOS / Linux**
+```bash
+git clone https://github.com/huilenc/noya-skill ~/.claude/skills/noya
+```
+
+**Windows**
+```powershell
+git clone https://github.com/huilenc/noya-skill $env:USERPROFILE\.claude\skills\noya
+```
+
+## Usage
+
+Just mention Noya in your prompt and Claude will use this skill:
+
+> "Build me a kanban board with Noya"
+> "Add Noya to my existing React app"
+> "Create a recipe manager with multiplayer support"
 
 ## Requirements
 
-- Node.js and npm
-- A Noya account for `noya deploy`
-
+- [Claude Code](https://claude.ai/code) or Claude Desktop with skills support
+- A Noya project (`npx @noya-app/cli init my-app`) or an existing React app with `@noya-app/react-sdk` installed
