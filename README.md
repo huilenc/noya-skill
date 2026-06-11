@@ -34,4 +34,4 @@ Claude Code uses this skill automatically when a request mentions "Noya", "Noya 
 
 - Node.js and npm
 - A Noya account for `noya deploy`
-# noya-skill
+
